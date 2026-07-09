@@ -158,11 +158,38 @@
             </a>
 </div>
 <!-- Mobile Menu Toggle -->
-<button class="md:hidden text-on-surface p-2">
+<button id="open-mobile-menu" class="md:hidden text-on-surface p-2">
 <span class="material-symbols-outlined">menu</span>
 </button>
 </div>
 </header>
+
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-menu" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white shadow-xl translate-x-full transition-transform duration-300 flex flex-col p-6">
+        <div class="flex justify-between items-center mb-8">
+            <img src="./logo.png" alt="Aadhar Homoeopathy Logo" class="h-8 w-auto object-contain">
+            <button id="close-mobile-menu" class="text-on-surface p-2">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-6 text-lg font-semibold">
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#home">Home</a>
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#treatments">Treatments</a>
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#doctors">Doctors</a>
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#gallery">Gallery</a>
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#results">Results</a>
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#reviews">Reviews</a>
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#faq">FAQ</a>
+            <a class="mobile-nav-link text-on-surface-variant hover:text-primary transition-colors py-2 border-b border-outline-variant/10" href="#contact">Contact</a>
+        </nav>
+        <div class="mt-auto">
+            <a href="https://wa.me/919511729488" target="_blank" rel="noopener noreferrer" class="w-full bg-primary-container text-on-primary btn-radius py-4 font-label-md text-label-md hover:bg-surface-tint transition-all shadow-md flex items-center justify-center">
+                Book Appointment
+            </a>
+        </div>
+    </div>
+</div>
 <main>
 <!-- 1. Home Section -->
 <section class="scroll-mt-24 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-24 fade-in-up visible py-16" id="home"><div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center py-8 md:py-16">
@@ -266,43 +293,43 @@
                 </p>
 </div>
 <div class="flex gap-2 flex-wrap">
-<button class="bg-primary text-on-primary px-4 py-2 rounded-full text-label-sm font-label-sm transition-all shadow-sm px-6">All</button>
-<button class="bg-surface-card hover:bg-surface-accent text-on-surface-variant hover:text-primary px-4 py-2 rounded-full text-label-sm font-label-sm transition-all border border-outline-variant/30 px-6">Clinic</button>
-<button class="bg-surface-card hover:bg-surface-accent text-on-surface-variant hover:text-primary px-4 py-2 rounded-full text-label-sm font-label-sm transition-all border border-outline-variant/30 px-6">Facilities</button>
+<button data-gallery-filter="all" class="gallery-filter-btn bg-primary text-on-primary px-4 py-2 rounded-full text-label-sm font-label-sm transition-all shadow-sm px-6">All</button>
+<button data-gallery-filter="clinic" class="gallery-filter-btn bg-surface-card hover:bg-surface-accent text-on-surface-variant hover:text-primary px-4 py-2 rounded-full text-label-sm font-label-sm transition-all border border-outline-variant/30 px-6">Clinic</button>
+<button data-gallery-filter="facilities" class="gallery-filter-btn bg-surface-card hover:bg-surface-accent text-on-surface-variant hover:text-primary px-4 py-2 rounded-full text-label-sm font-label-sm transition-all border border-outline-variant/30 px-6">Facilities</button>
 </div>
 </div>
 <!-- Masonry Grid -->
 <div class="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
 <!-- Gallery Item 1 -->
-<div class="break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
+<div data-gallery-category="clinic" class="gallery-item break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
 <img class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A wide shot of a modern, premium medical clinic reception area. The space is minimalist and clean, featuring bright white walls, soft natural light streaming through large windows, and tasteful indoor plants providing subtle green accents. The furniture is sleek and contemporary. The overall mood is calming, clinical, and high-end." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuvpcwwpmPChkC1ahQ5HSyy3LLpOt7WLxWJkOkUQzvIJjb8oUfBWc1Q45bKMg6S8rB07floZyICEVssorVX6K3F09ZX8B6ULeF4I4R131Rx0xmGyk_Es2OszDgiNv76t-CqlOxjOVBX0CTsUWgg1pYsmM-IcqBUwVpwZ-YWcc_DXngAhwf4rsUp4r_U2K7GvhutJhsx-75nC1NI-hFR3m2srrcbBVh4hfLjCxkcb8nac3EONydZxGcrGMXRCW3MHuEF0-y_I4tNmuZWw">
 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
 <span class="text-on-primary text-label-md font-label-md">Reception &amp; Waiting Area</span>
 </div>
 </div>
 <!-- Gallery Item 2 -->
-<div class="break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
+<div data-gallery-category="facilities" class="gallery-item break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
 <img class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A close-up view of state-of-the-art medical and cosmetology equipment in a pristine, brightly lit treatment room. The room has a minimalist aesthetic with pure white surfaces and soft, ambient lighting. The equipment looks modern and high-tech, reflecting a premium multi-speciality clinical environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZqU56CATN5BxrdNf96z42fbVClwPUXOjGUb-wkSZ6vM626t3rpPYkWBAsEz-xHSDqvW5Kb7v-MPg7K3Rt0-T5MUtsDD5o9exQvEYnn7DZ7mDfP5BjbF4uHAdmE87gwdd_78EKGIvdqPa6FddxmjoCp3G2b3fiUy_9plpdWoGygXfnBnYT-PDjZzIreUOpmw1QJMs4b2glaDgyU9f_pMQ-URqHGIxdFtVW3MSq8LawJghAn3IVfk37JizjWxoVJnyd49uyuIbWK8uq0w">
 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
 <span class="text-on-primary text-label-md font-label-md">Advanced Cosmetology Suite</span>
 </div>
 </div>
 <!-- Gallery Item 3 -->
-<div class="break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
+<div data-gallery-category="clinic" class="gallery-item break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
 <img class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A caring doctor interacting with a patient in a bright, modern consultation room. The environment is clean, clinical, and reassuring, with ample white space and soft, diffused natural light. The focus is on the positive, professional interaction. High-quality healthcare photography style, emphasizing trust and modern wellness." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMWf3W1PiL8NwihHBLEY-PlTzVBPS7tjknENJlQZPHxlPCzRfGPXwKXiduvyWxrqXkZqstLIFIuXn-u9xDrgs5sYYUv2nLrTgmgGFmPyRffiDwxssZGG2xqf8tqb68pxCgzGvMLyP7dzw-jujLwKMgy8KCfxq-9D90btpEvF5hdi9ObLSYDwfwbLGJncPxVh-574OgbKHPvlCwdwvhch0LHzHcHbVVA2scDE9vElKmEzancuUQaltB0mnpVdQAZbzSk2dRO-wvUvkrVg">
 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
 <span class="text-on-primary text-label-md font-label-md">Patient Consultation</span>
 </div>
 </div>
 <!-- Gallery Item 4 -->
-<div class="break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
+<div data-gallery-category="clinic" class="gallery-item break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
 <img class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A beautifully designed hallway in a modern healthcare clinic. The walls are crisp white, illuminated by soft, recessed lighting. Minimalist art or subtle branding in deep green tones accents the space. The floor is spotless and reflective, contributing to a sense of absolute cleanliness and high-end care." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0INxPHZEpqbY296uBT0APn0lL9WPTHyCRnBMHuj6u8snT5fhPTxqToFjTJifZComMiM3vEb4lnIMRCmU6O0k-ggZTKeLA_O1AdobByyR9XnUsh1xlNvb465hehwWJOJlPLyuR3JUjO0l3SzyDuGY8qfoNzLIcmtF8Y3IBrVh8QGDLff5RH3JxP3yB1wrz79llX-mGV4O-yElcag1BnsUIk36tDcDZDphRuEn3WNBU2YLCssBcwsVxpPgoW6Z3dgOgHRtoIfpOwNNedA">
 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
 <span class="text-on-primary text-label-md font-label-md">Clinic Corridors</span>
 </div>
 </div>
 <!-- Gallery Item 5 -->
-<div class="break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
+<div data-gallery-category="facilities" class="gallery-item break-inside-avoid rounded-[20px] overflow-hidden bg-surface-card shadow-[0_10px_30px_rgba(31,41,55,0.04)] group relative">
 <img class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" data-alt="A bright, airy homoeopathic dispensary room within a modern clinic. Rows of neatly organized, pristine amber and clear glass vials sit on minimalist white shelving. The lighting is soft and clinical, highlighting the systematic and high-quality nature of the medications. The overall mood is precise and trustworthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyfNH2WOeZ_SAZjb9sc-uIpyf6SxfCEoLfSuxsWW0fKlrzLLcB0HiHkFKDvQEHdqp371TE6rgjmyNvNn5y_Ygbdu91fNIrvr3_LQ08GUgC9QmCZNytT6O9jrnCZzyhakFXaJv6y0_OMIAGRA7k4kn8dCK4dnkr8v8BFhJYUiU8IkpszwqvFZVnm_OKrhBm0MKLhDeLY1jksh-z12j_7b5wT0E9909ZVtEJ0rLbT6dQqN_9kkJV4QeWZs0olc-ogxtwuvRwpdbRTwXQ5Q">
 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
 <span class="text-on-primary text-label-md font-label-md">Homoeopathic Pharmacy</span>
@@ -785,17 +812,41 @@
             </p>
 </div>
 <div class="max-w-3xl mx-auto space-y-4">
-<div class="bg-surface-card p-6 rounded-xl border border-outline-variant/30">
-<h4 class="text-title-lg font-title-lg text-on-surface mb-2">How long does homeopathic treatment take to show results?</h4>
-<p class="text-body-md font-body-md text-on-surface-variant">Results vary depending on the chronicity of the condition. Acute issues may resolve quickly, while chronic ailments require sustained treatment for holistic healing.</p>
+<!-- FAQ Item 1 -->
+<div class="faq-item bg-white p-6 rounded-2xl border border-outline-variant/30 hover:border-primary/20 transition-all shadow-sm">
+    <div class="faq-header flex justify-between items-center cursor-pointer gap-4">
+        <h4 class="text-title-lg font-semibold text-on-surface">How long does homeopathic treatment take to show results?</h4>
+        <span class="material-symbols-outlined text-primary transition-transform duration-300">add</span>
+    </div>
+    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+        <p class="text-body-md text-on-surface-variant pt-4 leading-relaxed border-t border-outline-variant/10 mt-4">
+            Results vary depending on the chronicity of the condition. Acute issues may resolve quickly, while chronic ailments require sustained treatment for holistic healing.
+        </p>
+    </div>
 </div>
-<div class="bg-surface-card p-6 rounded-xl border border-outline-variant/30">
-<h4 class="text-title-lg font-title-lg text-on-surface mb-2">Are your cosmetology treatments safe?</h4>
-<p class="text-body-md font-body-md text-on-surface-variant">Yes, we use clinically approved, advanced protocols ensuring maximum efficacy with the highest safety standards for all skin and hair types.</p>
+<!-- FAQ Item 2 -->
+<div class="faq-item bg-white p-6 rounded-2xl border border-outline-variant/30 hover:border-primary/20 transition-all shadow-sm">
+    <div class="faq-header flex justify-between items-center cursor-pointer gap-4">
+        <h4 class="text-title-lg font-semibold text-on-surface">Are your cosmetology treatments safe?</h4>
+        <span class="material-symbols-outlined text-primary transition-transform duration-300">add</span>
+    </div>
+    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+        <p class="text-body-md text-on-surface-variant pt-4 leading-relaxed border-t border-outline-variant/10 mt-4">
+            Yes, we use clinically approved, advanced protocols ensuring maximum efficacy with the highest safety standards for all skin and hair types.
+        </p>
+    </div>
 </div>
-<div class="bg-surface-card p-6 rounded-xl border border-outline-variant/30">
-<h4 class="text-title-lg font-title-lg text-on-surface mb-2">Do you provide online consultations?</h4>
-<p class="text-body-md font-body-md text-on-surface-variant">We offer comprehensive online consultations for patients who cannot visit the clinic in person, maintaining our high standard of personalized care.</p>
+<!-- FAQ Item 3 -->
+<div class="faq-item bg-white p-6 rounded-2xl border border-outline-variant/30 hover:border-primary/20 transition-all shadow-sm">
+    <div class="faq-header flex justify-between items-center cursor-pointer gap-4">
+        <h4 class="text-title-lg font-semibold text-on-surface">Do you provide online consultations?</h4>
+        <span class="material-symbols-outlined text-primary transition-transform duration-300">add</span>
+    </div>
+    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300">
+        <p class="text-body-md text-on-surface-variant pt-4 leading-relaxed border-t border-outline-variant/10 mt-4">
+            We offer comprehensive online consultations for patients who cannot visit the clinic in person, maintaining our high standard of personalized care.
+        </p>
+    </div>
 </div>
 </div>
 </section>
@@ -1035,6 +1086,104 @@
             });
         });
     }
+
+    // Mobile Navigation Drawer Toggle
+    const openMenuBtn = document.getElementById('open-mobile-menu');
+    const closeMenuBtn = document.getElementById('close-mobile-menu');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileDrawer = mobileMenu ? mobileMenu.querySelector('div') : null;
+    const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+    
+    const openMobileMenu = () => {
+        if (mobileMenu && mobileDrawer) {
+            mobileMenu.classList.remove('pointer-events-none', 'opacity-0');
+            mobileDrawer.classList.remove('translate-x-full');
+        }
+    };
+    
+    const closeMobileMenu = () => {
+        if (mobileMenu && mobileDrawer) {
+            mobileMenu.classList.add('pointer-events-none', 'opacity-0');
+            mobileDrawer.classList.add('translate-x-full');
+        }
+    };
+    
+    if (openMenuBtn) openMenuBtn.addEventListener('click', openMobileMenu);
+    if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
+    if (mobileMenu) {
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) closeMobileMenu();
+        });
+    }
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Gallery Filtering
+    const galleryBtns = document.querySelectorAll('.gallery-filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    if (galleryBtns.length > 0 && galleryItems.length > 0) {
+        galleryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-gallery-filter');
+                
+                // Update active button styling
+                galleryBtns.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                    b.classList.add('bg-surface-card', 'text-on-surface-variant', 'border', 'border-outline-variant/30');
+                });
+                
+                btn.classList.remove('bg-surface-card', 'text-on-surface-variant', 'border', 'border-outline-variant/30');
+                btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                
+                // Filter gallery items
+                galleryItems.forEach(item => {
+                    const itemCat = item.getAttribute('data-gallery-category');
+                    if (filter === 'all' || itemCat === filter) {
+                        item.style.display = 'block';
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        item.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    }
+
+    // FAQ Accordion Toggle
+    const faqHeaders = document.querySelectorAll('.faq-header');
+    
+    faqHeaders.forEach(header => {
+        header.addEventListener('click', () => {
+            const item = header.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const icon = header.querySelector('.material-symbols-outlined');
+            
+            const isOpen = item.classList.contains('active');
+            
+            // Close other FAQ items
+            document.querySelectorAll('.faq-item').forEach(i => {
+                i.classList.remove('active');
+                i.querySelector('.faq-answer').style.maxHeight = null;
+                i.querySelector('.material-symbols-outlined').textContent = 'add';
+                i.querySelector('.material-symbols-outlined').style.transform = 'rotate(0deg)';
+            });
+            
+            if (!isOpen) {
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.textContent = 'remove';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        });
+    });
 </script>
 
 
